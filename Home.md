@@ -8,3 +8,21 @@ One way is to send otto messages,but a wiser way and the way I used here is to i
             void onItemClick(int position);
             boolean onItemLongClick(int position);
     }
+### Pass the activity into the adapter
+    adapter = new PersonAdapter(personList);
+    adapter.setOnRecyclerViewListener(this);
+### When event is triggered
+     @Override
+        public void onClick(View v) {
+            if (null != recyclerViewImp) {
+                recyclerViewImp.onItemClick(this.getPosition());
+            }
+        }
+
+        @Override
+        public boolean onLongClick(View v) {
+            if (null != recyclerViewImp) {
+                return recyclerViewImp.onItemLongClick(this.getPosition());
+            }
+            return false;
+        }
